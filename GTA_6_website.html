@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#120d22">
+<title>GTA 6 — The Next Chapter</title>
+<style>
+  * { box-sizing: border-box; }
+  html { min-height: 100%; }
+  body {
+    margin: 0; min-height: 100vh; color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+    background:
+      linear-gradient(180deg, rgba(12,8,25,.28), rgba(12,8,25,.88)),
+      radial-gradient(ellipse at 75% 18%, rgba(255,104,151,.75), transparent 34%),
+      radial-gradient(ellipse at 18% 30%, rgba(41,176,207,.62), transparent 36%),
+      linear-gradient(135deg, #21133f 0%, #6d285f 43%, #e66b79 72%, #f3b56d 100%);
+    background-attachment: fixed;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .22;
+    background:
+      linear-gradient(90deg, transparent 49.8%, rgba(255,255,255,.12) 50%, transparent 50.2%),
+      repeating-linear-gradient(0deg, transparent 0 58px, rgba(255,255,255,.08) 59px 60px);
+    mask-image: linear-gradient(to bottom, black, transparent 85%);
+  }
+  .scene {
+    position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+  }
+  .sun {
+    position: absolute; width: min(68vw, 560px); aspect-ratio: 1; border-radius: 50%;
+    right: 8%; top: 8%; opacity: .85;
+    background: linear-gradient(180deg, #ffe3a5, #ff8f9b 62%, #ec5c8b);
+    box-shadow: 0 0 90px rgba(255,130,155,.35);
+  }
+  .sun::after {
+    content: ""; position: absolute; inset: 55% 0 0;
+    background: repeating-linear-gradient(to bottom, transparent 0 12px, rgba(77,30,79,.55) 13px 18px);
+  }
+  .shore {
+    position: absolute; left: -10%; right: -10%; bottom: -8%;
+    height: 43%; transform: perspective(500px) rotateX(8deg);
+    background: linear-gradient(180deg, rgba(22,51,77,.25), #10283d 75%);
+    clip-path: polygon(0 28%, 20% 14%, 43% 25%, 62% 7%, 100% 22%, 100% 100%, 0 100%);
+  }
+  .palm { position:absolute; bottom:18%; width:10px; height:260px; background:#171329; transform:rotate(8deg); border-radius:10px; }
+  .palm:before { content:""; position:absolute; top:-8px; left:-78px; width:170px; height:80px; border-top:9px solid #171329; border-radius:50%; transform:rotate(-15deg); box-shadow: 0 -22px 0 -4px #171329; }
+  .p1 { left:10%; transform:rotate(-8deg) scale(.85); }
+  .p2 { right:13%; transform:rotate(12deg) scale(1.1); }
+  header { text-align:center; padding: 72px 20px 24px; }
+  .eyebrow { letter-spacing:.42em; text-transform:uppercase; font-size:.72rem; color:#ffd9dc; }
+  h1 {
+    margin: 12px 0 0; font-size:clamp(4rem, 13vw, 9rem); line-height:.9;
+    letter-spacing:-.09em; font-weight:1000; text-transform:uppercase;
+    color:#fff4e9; text-shadow: 5px 7px 0 #b93676, 10px 13px 30px rgba(0,0,0,.45);
+  }
+  .subtitle { margin:22px 0 0; font-size:clamp(1rem,2.5vw,1.3rem); letter-spacing:.16em; text-transform:uppercase; }
+  main { width:min(900px, calc(100% - 32px)); margin: 26px auto 80px; }
+  .panel {
+    padding: clamp(24px,5vw,48px); border:1px solid rgba(255,255,255,.28);
+    border-radius:22px; background:rgba(12,10,28,.64); backdrop-filter:blur(14px);
+    box-shadow:0 24px 80px rgba(0,0,0,.3);
+  }
+  h2 { margin:0 0 18px; font-size:clamp(1.5rem,4vw,2.2rem); }
+  p { color:#eee5f2; line-height:1.85; font-size:1.02rem; }
+  .quote { color:#ffd1df; font-size:1.15rem; font-weight:700; }
+  .actions { display:flex; justify-content:center; margin-top:32px; }
+  button {
+    border:0; border-radius:999px; padding:17px 34px; cursor:pointer;
+    color:#25112c; background:linear-gradient(100deg,#ffd49a,#ff8da9);
+    font-size:1rem; font-weight:900; letter-spacing:.12em; text-transform:uppercase;
+    box-shadow:0 10px 30px rgba(255,105,151,.3); transition:transform .2s, filter .2s;
+  }
+  button:hover { transform:translateY(-3px); filter:brightness(1.08); }
+  button:focus-visible { outline:3px solid white; outline-offset:4px; }
+  #warning {
+    display:none; margin:24px auto 0; padding:20px; max-width:520px; text-align:center;
+    border:1px solid #ff9cae; border-radius:14px; background:rgba(75,13,42,.8);
+    color:#fff; font-size:clamp(1.4rem,5vw,2rem); font-weight:1000; letter-spacing:.12em;
+  }
+  #warning.show { display:block; animation:pop .25s ease-out; }
+  @keyframes pop { from {opacity:0; transform:scale(.94)} to {opacity:1; transform:scale(1)} }
+  footer { text-align:center; padding:0 20px 30px; color:rgba(255,255,255,.65); font-size:.8rem; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none!important; transition:none!important; } }
+</style>
+</head>
+<body>
+<div class="scene" aria-hidden="true">
+  <div class="sun"></div><div class="shore"></div><div class="palm p1"></div><div class="palm p2"></div>
+</div>
+<header>
+  <div class="eyebrow">Welcome to the next chapter</div>
+  <h1>GTA 6</h1>
+  <div class="subtitle">A city of dreams. A world of stories.</div>
+</header>
+<main>
+  <section class="panel">
+    <h2>Some worlds are meant to be explored.</h2>
+    <p class="quote">“Every city has a heartbeat. Every street has a story. And every journey begins with a single step into the unknown.”</p>
+    <p>
+      Welcome to a world built on ambition, freedom, and unforgettable moments. Picture a place where neon lights glow after sunset,
+      the skyline stretches beyond the horizon, and every corner feels like the beginning of a new adventure. The atmosphere is alive:
+      music spills out into the streets, the coastline shines beneath the evening sky, and the city never seems to stand still.
+    </p>
+    <p>
+      This page is a fan-made concept inspired by the excitement surrounding Grand Theft Auto VI. It is a little tribute to the
+      anticipation, the setting, and the feeling of stepping into a huge open world for the very first time. The real experience,
+      of course, belongs to its creators.
+    </p>
+    <p>
+      Take in the view. Enjoy the atmosphere. And remember: the best stories are the ones you make along the way.
+    </p>
+    <div class="actions">
+      <button id="downloadButton" type="button" aria-expanded="false" aria-controls="warning">Download</button>
+    </div>
+    <div id="warning" role="alert" aria-live="polite">NOT FOR KIDS</div>
+  </section>
+</main>
+<footer>Fan-made concept page · Not affiliated with Rockstar Games</footer>
+<script>
+  const button = document.getElementById('downloadButton');
+  const warning = document.getElementById('warning');
+  button.addEventListener('click', () => {
+    const isVisible = warning.classList.toggle('show');
+    button.setAttribute('aria-expanded', String(isVisible));
+    button.textContent = isVisible ? 'Hide message' : 'Download';
+  });
+</script>
+</body>
+</html>
